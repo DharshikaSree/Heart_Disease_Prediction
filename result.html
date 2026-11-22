@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container result-container">
+
+        <h1>Prediction Result</h1>
+
+        <div class="result-card">
+            {% if prediction == 1 %}
+                <h2 class="positive">{{ result }}</h2>
+            {% else %}
+                <h2 class="negative">{{ result }}</h2>
+            {% endif %}
+
+            <p>Random Forest Model Prediction</p>
+
+            <div class="probability">
+                <label>Disease Class Probability</label>
+                <div class="progress">
+                    <div class="progress-bar disease-bar"
+                         style="width: {{ disease_probability }}%;">
+                    </div>
+                </div>
+                <strong>{{ disease_probability }}%</strong>
+            </div>
+
+            <div class="probability">
+                <label>No Disease Class Probability</label>
+                <div class="progress">
+                    <div class="progress-bar normal-bar"
+                         style="width: {{ no_disease_probability }}%;">
+                    </div>
+                </div>
+                <strong>{{ no_disease_probability }}%</strong>
+            </div>
+        </div>
+
+        <h3>Entered Patient Information</h3>
+
+        <div class="details">
+            {% for key, value in values.items() %}
+                <div class="detail-item">
+                    <span>{{ key }}</span>
+                    <strong>{{ value }}</strong>
+                </div>
+            {% endfor %}
+        </div>
+
+        <a href="{{ url_for('main.home') }}" class="back-button">
+            Make Another Prediction
+        </a>
+
+        <p class="disclaimer">
+            This is an academic machine-learning prediction,
+            not a medical diagnosis. Consult a qualified healthcare professional.
+        </p>
+
+    </div>
+</body>
+</html>
