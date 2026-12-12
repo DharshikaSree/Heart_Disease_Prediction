@@ -1,0 +1,15 @@
+{
+    "n_estimators": 67,
+    "max_depth": 40,
+    "validation_accuracy": 0.8913043478260869,
+    "selected_features": [
+        "age",
+        "sex",
+        "cp",
+        "chol",
+        "fbs",
+        "restecg",
+        "slope",
+        "ca"
+    ]
+}
