@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CardioInsight | Heart Disease Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="top-nav">
+        <a href="/" class="brand">
+            <span class="brand-icon">♥</span>
+            <span>Cardio<span class="brand-red">Insight</span></span>
+        </a>
+
+        <div class="nav-status">
+            <span class="status-dot"></span>
+            INTELLIGENT HEART HEALTH ANALYSIS
+        </div>
+    </header>
+
+
+    <main class="main-container">
+
+        <!-- HERO SECTION -->
+        <section class="hero-section">
+
+            <div class="hero-content">
+
+                <div class="hero-badge">
+                    <span class="badge-pulse">♥</span>
+                    MACHINE LEARNING HEALTHCARE PROJECT
+                </div>
+
+                <h1>
+                    Understand your
+                    <span>heart health.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Explore an intelligent heart disease prediction
+                    generated using Random Forest and Convolutional
+                    Neural Network models.
+                </p>
+
+                <div class="hero-features">
+                    <div class="feature-item">
+                        <span class="feature-icon">▥</span>
+                        Clinical data analysis
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">ϟ</span>
+                        Intelligent prediction
+                    </div>
+                </div>
+
+                <div class="ecg-line">
+                    <svg viewBox="0 0 450 55"
+                         xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M0 30 H95 L110 30 L125 10 L140 48 L157 2 L175 30 H215 L230 30 L245 15 L260 42 L275 30 H450"
+                            fill="none"
+                            stroke="#FF365D"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"/>
+                    </svg>
+
+                    <span>CARDIOVASCULAR INSIGHT</span>
+                </div>
+
+            </div>
+
+
+            <!-- ANATOMICAL HEART VISUAL -->
+            <div class="hero-visual">
+
+                <div class="heart-glow"></div>
+
+                <img
+                    src="{{ url_for('static', filename='images/anatomical-heart.png') }}"
+                    alt="Realistic anatomical human heart"
+                    class="heart-image"
+                    onerror="this.style.display='none';"
+                >
+
+                <div class="heart-caption">
+                    <span class="caption-dot"></span>
+                    HEART HEALTH MONITORING
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PATIENT INFORMATION -->
+        <section class="assessment-section">
+
+            <div class="assessment-header">
+
+                <div>
+                    <div class="section-label">
+                        <span class="label-line"></span>
+                        PATIENT INFORMATION
+                    </div>
+
+                    <h2>Health assessment</h2>
+
+                    <p>
+                        Enter all 13 clinical parameters to generate
+                        a prediction.
+                    </p>
+                </div>
+
+                <div class="parameter-badge">
+                    <span class="parameter-icon">♟</span>
+
+                    <div>
+                        <strong>13</strong>
+                        <span>PARAMETERS</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- PREDICTION FORM -->
+            <form action="{{ url_for('main.predict') }}"
+                  method="POST"
+                  class="assessment-form">
+
+                {% if error %}
+                    <div class="error-message">
+                        {{ error }}
+                    </div>
+                {% endif %}
+
+                <div class="form-grid">
+
+                    <!-- AGE -->
+                    <div class="form-group">
+                        <label for="age">Age (years)</label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon">▦</span>
+
+                            <input
+                                type="number"
+                                id="age"
+                                name="age"
+                                min="1"
+                                max="120"
+                                placeholder="Enter your age"
+                                required>
+                        </div>
+                    </div>
+
+
+                    <!-- SEX -->
+                    <div class="form-group">
+                        <label for="sex">Sex</label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon">⚥</span>
+
+                            <select id="sex" name="sex" required>
+                                <option value="">Select sex</option>
+                                <option value="1">Male</option>
+                                <option value="0">Female</option>
+                            </select>
+                        </div>
+                    </div>
+
+
+                    <!-- CHEST PAIN -->
+                    <div class="form-group">
+                        <label for="cp">Chest Pain Type</label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon">♥</span>
+
+                            <select id="cp" name="cp" required>
+                                <option value="">Select chest pain type</option>
+                                <option value="1">Typical Angina</option>
+                                <option value="2">Atypical Angina</option>
+                                <option value="3">Non-Anginal Pain</option>
+                                <option value="4">Asymptomatic</option>
+                            </select>
+                        </div>
+                    </div>
+
+
+                    <!-- BLOOD PRESSURE -->
+                    <div class="form-group">
+                        <label for="trestbps">
+                            Resting Blood Pressure (mm Hg)
+                        </label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon">♡</span>
+
+                            <input
+                                type="number"
+                                id="trestbps"
+                                name="trestbps"
+                                min="50"
+                                max="250"
+                                placeholder="Enter blood pressure"
+                                required>
+                        </div>
+                    </div>
+
+
+                    <!-- CHOLESTEROL -->
+                    <div class="form-group">
+                        <label for="chol">
+                            Serum Cholesterol (mg/dl)
+                        </label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon">♦</span>
+
+                            <input
+                                type="number"
+                                id="chol"
+                                name="chol"
+                                min="50"
+                                max="700"
+                                placeholder="Enter cholesterol level"
+                                required>
+                        </div>
+                    </div>
+
+
+                    <!-- FASTING BLOOD SUGAR -->
+                    <div class="form-group">
+                        <label for="fbs">Fasting Blood Sugar</label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon">♦</span>
+
+                            <select id="fbs" name="fbs" required>
+                                <option value="">Select blood sugar level</option>
+                                <option value="1">Greater than 120 mg/dl</option>
+                                <option value="0">Less than or equal to 120 mg/dl</option>
+                            </select>
+                        </div>
+                    </div>
+
+
+                    <!-- RESTING ECG -->
+                    <div class="form-group">
+                        <label for="restecg">Resting ECG</label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon">⌁</span>
+
+                            <select id="restecg" name="restecg" required>
+                                <option value="">Select ECG result</option>
+                                <option value="0">Normal</option>
+                                <option value="1">ST-T Wave Abnormality</option>
+                                <option value="2">Left Ventricular Hypertrophy</option>
+                            </select>
+                        </div>
+                    </div>
+
+
+                    <!-- MAXIMUM HEART RATE -->
+                    <div class="form-group">
+                        <label for="thalach">
+                            Maximum Heart Rate (bpm)
+                        </label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon">♥</span>
+
+                            <input
+                                type="number"
+                                id="thalach"
+                                name="thalach"
+                                min="50"
+                                max="250"
+                                placeholder="Enter maximum heart rate"
+                                required>
+                        </div>
+                    </div>
+
+
+                    <!-- EXERCISE ANGINA -->
+                    <div class="form-group">
+                        <label for="exang">
+                            Exercise-Induced Angina
+                        </label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon">♟</span>
+
+                            <select id="exang" name="exang" required>
+                                <option value="">Select an option</option>
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+                    </div>
+
+
+                    <!-- OLDPEAK -->
+                    <div class="form-group">
+                        <label for="oldpeak">
+                            ST Depression (Oldpeak)
+                        </label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon">⌁</span>
+
+                            <input
+                                type="number"
+                                id="oldpeak"
+                                name="oldpeak"
+                                min="0"
+                                max="10"
+                                step="0.1"
+                                placeholder="Enter oldpeak value"
+                                required>
+                        </div>
+                    </div>
+
+
+                    <!-- SLOPE -->
+                    <div class="form-group">
+                        <label for="slope">
+                            Slope of Peak Exercise ST Segment
+                        </label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon">↗</span>
+
+                            <select id="slope" name="slope" required>
+                                <option value="">Select slope</option>
+                                <option value="1">Upsloping</option>
+                                <option value="2">Flat</option>
+                                <option value="3">Downsloping</option>
+                            </select>
+                        </div>
+                    </div>
+
+
+                    <!-- CA -->
+                    <div class="form-group">
+                        <label for="ca">
+                            Number of Major Vessels (CA)
+                        </label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon">✣</span>
+
+                            <select id="ca" name="ca" required>
+                                <option value="">Select number of vessels</option>
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                            </select>
+                        </div>
+                    </div>
+
+
+                    <!-- THAL -->
+                    <div class="form-group full-width">
+                        <label for="thal">Thalassemia (Thal)</label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon">♦</span>
+
+                            <select id="thal" name="thal" required>
+                                <option value="">Select thal value</option>
+                                <option value="3">Normal</option>
+                                <option value="6">Fixed Defect</option>
+                                <option value="7">Reversible Defect</option>
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- SUBMIT BUTTON -->
+                <div class="form-actions">
+
+                    <button type="submit" class="submit-btn">
+
+                        <span class="button-heart">⌁</span>
+
+                        Generate Heart Health Prediction
+
+                        <span class="button-arrow">→</span>
+
+                    </button>
+
+                </div>
+
+                <p class="form-note">
+                    <span>♥</span>
+                    This application is an academic machine-learning
+                    project and is not a substitute for professional
+                    medical diagnosis.
+                </p>
+
+            </form>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="page-footer">
+            <p>
+                © 2026 CardioInsight |
+                Heart Disease Prediction System
+            </p>
+
+            <span>Powered by Random Forest &amp; 1D CNN</span>
+        </footer>
+
+    </main>
+
+</body>
+</html>

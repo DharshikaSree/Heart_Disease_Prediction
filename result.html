@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101C35">
+    <title>CardioInsight | Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="result-page">
+
+    <nav class="top-nav">
+        <a class="brand" href="{{ url_for('main.home') }}">
+            <span class="brand-icon" aria-hidden="true">♥</span>
+            <span>Cardio<span class="brand-accent">Insight</span></span>
+        </a>
+        <span class="nav-tag">HEART HEALTH ANALYSIS</span>
+    </nav>
+
+    <main class="page-shell result-shell">
+
+        <section class="result-hero">
+            <p class="eyebrow"><span class="pulse-dot"></span> ANALYSIS COMPLETE</p>
+            <h1>Prediction <span>report</span></h1>
+            <p class="hero-description">
+                The submitted clinical values have been evaluated by the project's
+                machine-learning models.
+            </p>
+        </section>
+
+        <!-- Final prediction -->
+        <section class="final-result-card">
+            <div class="result-heart" aria-hidden="true">♥</div>
+            <p class="section-kicker">FINAL MODEL OUTPUT</p>
+
+            {% if prediction == 1 %}
+                <h2 class="positive">{{ result }}</h2>
+                <p class="result-message">
+                    The model output indicates a possible presence of heart disease.
+                </p>
+            {% else %}
+                <h2 class="negative">{{ result }}</h2>
+                <p class="result-message">
+                    The model output indicates no heart disease detected in this prediction.
+                </p>
+            {% endif %}
+
+            <span class="result-note">
+                This is a machine-learning result, not a clinical diagnosis.
+            </span>
+        </section>
+
+        <!-- Individual model predictions -->
+        <section class="model-section">
+            <div class="section-heading">
+                <div>
+                    <p class="section-kicker">MODEL COMPARISON</p>
+                    <h2>Individual model outputs</h2>
+                    <p class="section-description">
+                        Review the predictions and class probabilities from each model.
+                    </p>
+                </div>
+            </div>
+
+            <div class="model-grid">
+
+                <!-- Random Forest -->
+                <article class="model-card">
+                    <div class="model-card-top">
+                        <span class="model-icon rf-icon">RF</span>
+                        <div>
+                            <h3>Random Forest</h3>
+                            <p>Classification model</p>
+                        </div>
+                    </div>
+
+                    {% if rf_prediction == 1 %}
+                        <span class="model-status status-risk">Disease predicted</span>
+                    {% else %}
+                        <span class="model-status status-normal">No disease predicted</span>
+                    {% endif %}
+
+                    <div class="probability-block">
+                        <div class="probability-heading">
+                            <span>Disease class</span>
+                            <strong>{{ "%.2f"|format(disease_probability|float) }}%</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill disease-fill"
+                                 style="width: {{ disease_probability }}%;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="probability-block">
+                        <div class="probability-heading">
+                            <span>No disease class</span>
+                            <strong>{{ "%.2f"|format(no_disease_probability|float) }}%</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill normal-fill"
+                                 style="width: {{ no_disease_probability }}%;">
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- CNN -->
+                <article class="model-card">
+                    <div class="model-card-top">
+                        <span class="model-icon cnn-icon">CNN</span>
+                        <div>
+                            <h3>1D CNN</h3>
+                            <p>Deep learning model</p>
+                        </div>
+                    </div>
+
+                    {% if cnn_prediction == 1 %}
+                        <span class="model-status status-risk">Disease predicted</span>
+                    {% else %}
+                        <span class="model-status status-normal">No disease predicted</span>
+                    {% endif %}
+
+                    <div class="probability-block">
+                        <div class="probability-heading">
+                            <span>Disease class</span>
+                            <strong>{{ "%.2f"|format(cnn_class_1_probability|float) }}%</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill disease-fill"
+                                 style="width: {{ cnn_class_1_probability }}%;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="probability-block">
+                        <div class="probability-heading">
+                            <span>No disease class</span>
+                            <strong>{{ "%.2f"|format(cnn_class_0_probability|float) }}%</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill normal-fill"
+                                 style="width: {{ cnn_class_0_probability }}%;">
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Ensemble voting -->
+        <section class="voting-card">
+            <div class="voting-symbol" aria-hidden="true">✓</div>
+            <div>
+                <p class="section-kicker">ENSEMBLE DECISION</p>
+                <h2>Hard-voting result</h2>
+                <p>{{ voting_result }}</p>
+                <span class="voting-note">
+                    If the two model predictions disagree, the Random Forest
+                    prediction is used as the tie-breaker.
+                </span>
+            </div>
+        </section>
+
+        <!-- Patient information -->
+        <section class="patient-section">
+            <div class="section-heading">
+                <div>
+                    <p class="section-kicker">SUBMITTED VALUES</p>
+                    <h2>Patient information</h2>
+                    <p class="section-description">
+                        The clinical values entered for this prediction.
+                    </p>
+                </div>
+            </div>
+
+            <div class="patient-grid">
+                {% for key, value in values.items() %}
+                    <div class="patient-item">
+                        <span>{{ key }}</span>
+                        <strong>{{ value }}</strong>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <div class="result-actions">
+            <a href="{{ url_for('main.home') }}" class="back-button">
+                <span aria-hidden="true">←</span>
+                Make Another Prediction
+            </a>
+        </div>
+
+        <footer class="page-footer result-footer">
+            <span class="footer-heart" aria-hidden="true">♥</span>
+            Academic project for educational purposes only. Model predictions
+            are not medical diagnoses. Consult a qualified healthcare professional
+            for medical advice.
+        </footer>
+
+    </main>
+</body>
+</html>
