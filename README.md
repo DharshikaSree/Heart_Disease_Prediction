@@ -8,6 +8,14 @@ The application is developed using Python and Flask, with a user-friendly web in
 
 ---
 
+## Application Demo
+
+Watch the complete application demonstration:
+
+[Click here to watch the Heart Disease Prediction Demo](demo/heart-disease-demo.mp4)
+
+---
+
 ## 📌 Project Overview
 
 Heart disease is a major health concern worldwide. Early identification of potential risk patterns using clinical data can support further medical evaluation.
