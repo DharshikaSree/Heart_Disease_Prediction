@@ -12,7 +12,11 @@ The application is developed using Python and Flask, with a user-friendly web in
 
 Watch the complete application demonstration:
 
-[Click here to watch the Heart Disease Prediction Demo](demo/heart-disease-demo.mp4)
+
+
+https://github.com/user-attachments/assets/c85d3f21-517a-4fa0-b35f-b1091e932ad2
+
+
 
 ---
 
